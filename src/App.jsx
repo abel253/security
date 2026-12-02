@@ -392,7 +392,7 @@ export default function App() {
   const currentStep = [1, 2, 3, 4].find((s) => !completedSteps.includes(s)) || 4;
 
   return (
-    <div className="min-h-screen text-slate-100">
+    <div className="min-h-screen text-slate-900">
       <HeaderBar
         firebaseLive={firebaseLive}
         viewMode={viewMode}
@@ -406,8 +406,8 @@ export default function App() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
         {syncError && (
-          <div className="flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-3 text-xs font-semibold text-rose-200">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+          <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800">
+            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
             Firebase Sync Warning: {syncError}
           </div>
         )}

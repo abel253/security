@@ -63,7 +63,7 @@ export default function WorkflowBanner({
   return (
     <section className="space-y-4">
       {/* 4-Step Interactive Progress Banner */}
-      <div className="rounded-2xl border border-slate-800/90 bg-slate-900/75 p-4 shadow-xl shadow-black/25 backdrop-blur-xl sm:p-5">
+      <div className="rounded-2xl border border-blue-100 bg-white/90 p-4 shadow-md shadow-blue-900/5 backdrop-blur-xl sm:p-5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step) => {
             const isDone = completedSteps.includes(step.number);
@@ -74,28 +74,28 @@ export default function WorkflowBanner({
                 key={step.number}
                 className={`flex items-start gap-3 rounded-xl border p-3.5 transition ${
                   isDone
-                    ? 'border-emerald-500/35 bg-emerald-500/10'
+                    ? 'border-emerald-200 bg-emerald-50/80'
                     : isActive
-                      ? 'border-indigo-400/50 bg-indigo-500/15 ring-1 ring-indigo-400/30'
-                      : 'border-slate-800 bg-slate-950/60'
+                      ? 'border-blue-300 bg-blue-50/80 ring-1 ring-blue-200'
+                      : 'border-slate-200 bg-slate-50/80'
                 }`}
               >
                 <div
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                     isDone
-                      ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/30'
+                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-500/25'
                       : isActive
-                        ? 'bg-indigo-500 text-white shadow-md shadow-indigo-500/30'
-                        : 'bg-slate-800 text-slate-400'
+                        ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/25'
+                        : 'bg-slate-200 text-slate-700'
                   }`}
                 >
                   {isDone ? <CheckCircle2 className="h-4 w-4" /> : step.number}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-white sm:text-sm">
+                  <p className="text-xs font-bold text-slate-900 sm:text-sm">
                     Step {step.number}: {step.title}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-400">{step.subtitle}</p>
+                  <p className="mt-0.5 text-xs text-slate-600">{step.subtitle}</p>
                 </div>
               </div>
             );
@@ -104,12 +104,12 @@ export default function WorkflowBanner({
       </div>
 
       {/* Step 1 Configuration Bar: Crypto Mode & Public Parameters */}
-      <div className="rounded-2xl border border-slate-800/90 bg-slate-900/75 p-4 shadow-xl shadow-black/25 backdrop-blur-xl sm:p-5">
+      <div className="rounded-2xl border border-blue-100 bg-white/90 p-4 shadow-md shadow-blue-900/5 backdrop-blur-xl sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           {/* Mode Selector */}
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-              <Sliders className="h-3.5 w-3.5 text-indigo-400" />
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <Sliders className="h-3.5 w-3.5 text-blue-600" />
               Cryptographic Mode
             </div>
             <div className="flex flex-wrap gap-2">
@@ -127,8 +127,8 @@ export default function WorkflowBanner({
                     onClick={() => onSelectMode(item.id)}
                     className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                       active
-                        ? 'border-indigo-400 bg-indigo-600 text-white shadow-md shadow-indigo-500/25'
-                        : 'border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-slate-600 hover:bg-slate-800'
+                        ? 'border-blue-600 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-200 hover:bg-blue-50/50'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -143,7 +143,7 @@ export default function WorkflowBanner({
           {mode !== 'ecdh' ? (
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-400">
+                <label className="mb-1 block text-xs font-semibold text-slate-600">
                   Preset Parameters
                 </label>
                 <select
@@ -155,7 +155,7 @@ export default function WorkflowBanner({
                       onSelectPreset(selected);
                     }
                   }}
-                  className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-100 outline-none focus:border-indigo-500"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 outline-none focus:border-blue-500"
                 >
                   {DH_PRESETS.filter((preset) =>
                     mode === 'strong_dh' ? preset.mode === 'strong_dh' : preset.mode === 'educational'
@@ -171,30 +171,30 @@ export default function WorkflowBanner({
               {mode === 'educational' && (
                 <form onSubmit={handleCustomSubmit} className="flex flex-wrap items-end gap-2">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-400">
+                    <label className="mb-1 block text-xs font-semibold text-slate-600">
                       Prime Modulus (p)
                     </label>
                     <input
                       type="text"
                       value={customP}
                       onChange={(e) => setDraft({ key: paramKey, p: e.target.value, g: customG })}
-                      className="w-24 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-white outline-none focus:border-indigo-500"
+                      className="w-24 rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 outline-none focus:border-blue-500"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-400">
+                    <label className="mb-1 block text-xs font-semibold text-slate-600">
                       Generator (g)
                     </label>
                     <input
                       type="text"
                       value={customG}
                       onChange={(e) => setDraft({ key: paramKey, p: customP, g: e.target.value })}
-                      className="w-20 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-white outline-none focus:border-indigo-500"
+                      className="w-20 rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 outline-none focus:border-blue-500"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="rounded-xl border border-indigo-400/40 bg-indigo-500/20 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/30"
+                    className="rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
                   >
                     Apply p, g
                   </button>
@@ -202,39 +202,39 @@ export default function WorkflowBanner({
               )}
             </div>
           ) : (
-            <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-2.5 text-xs text-indigo-200">
-              <span className="font-semibold text-white">Public Curve:</span>{' '}
-              <code className="font-mono font-bold text-indigo-300">NIST P-256 (secp256r1)</code> via{' '}
-              <code className="font-mono text-teal-300">window.crypto.subtle</code>
+            <div className="rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-2.5 text-xs text-blue-950">
+              <span className="font-semibold">Public Curve:</span>{' '}
+              <code className="font-mono font-bold text-blue-700">NIST P-256 (secp256r1)</code> via{' '}
+              <code className="font-mono text-teal-700">window.crypto.subtle</code>
             </div>
           )}
         </div>
 
         {/* Active Public Parameters Summary & Security Note */}
-        <div className="mt-4 flex flex-col gap-2 border-t border-slate-800/80 pt-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
-            <span className="font-bold text-white">{activeMeta.name}:</span>
+        <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-700">
+            <span className="font-bold text-slate-900">{activeMeta.name}:</span>
             {mode !== 'ecdh' ? (
               <>
-                <span className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-mono text-indigo-300">
+                <span className="rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-0.5 font-mono font-semibold text-blue-800">
                   p = {formatLongValue(pValue, 22)}
                 </span>
-                <span className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-mono text-teal-300">
+                <span className="rounded-lg border border-teal-100 bg-teal-50 px-2.5 py-0.5 font-mono font-semibold text-teal-800">
                   g = {gValue}
                 </span>
               </>
             ) : (
-              <span className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-mono text-indigo-300">
+              <span className="rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-0.5 font-mono font-semibold text-blue-800">
                 Curve = P-256 (256-bit)
               </span>
             )}
-            <span className="text-slate-400">— {activeMeta.securityNote}</span>
+            <span className="text-slate-500">— {activeMeta.securityNote}</span>
           </div>
 
           <button
             type="button"
             onClick={() => setShowCompare((v) => !v)}
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-indigo-300 hover:text-indigo-200"
+            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800"
           >
             Compare Modes
             {showCompare ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
@@ -242,39 +242,39 @@ export default function WorkflowBanner({
         </div>
 
         {paramError && (
-          <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/15 px-3.5 py-2.5 text-xs font-medium text-rose-200">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+          <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800">
+            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
             {paramError}
           </div>
         )}
 
         {showCompare && (
-          <div className="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/90 p-3.5">
+          <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/90 p-3.5">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800 text-slate-400">
+                <tr className="border-b border-slate-200 text-slate-500">
                   <th className="pb-2 pr-4 font-semibold">Mode</th>
                   <th className="pb-2 pr-4 font-semibold">Math / API</th>
                   <th className="pb-2 pr-4 font-semibold">Public Key Size</th>
                   <th className="pb-2 font-semibold">Best Use</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80 text-slate-300">
+              <tbody className="divide-y divide-slate-200 text-slate-700">
                 <tr>
-                  <td className="py-2 pr-4 font-semibold text-white">Educational DH</td>
-                  <td className="py-2 pr-4 font-mono text-indigo-300">BigInt g^a mod p</td>
+                  <td className="py-2 pr-4 font-semibold text-slate-900">Educational DH</td>
+                  <td className="py-2 pr-4 font-mono text-blue-700">BigInt g^a mod p</td>
                   <td className="py-2 pr-4">5–17 bits (tiny)</td>
                   <td className="py-2">Whiteboard &amp; classroom verification (not secure)</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-4 font-semibold text-white">Strong Modular DH</td>
-                  <td className="py-2 pr-4 font-mono text-indigo-300">RFC 3526 MODP (BigInt)</td>
+                  <td className="py-2 pr-4 font-semibold text-slate-900">Strong Modular DH</td>
+                  <td className="py-2 pr-4 font-mono text-blue-700">RFC 3526 MODP (BigInt)</td>
                   <td className="py-2 pr-4">1536 bits (~192 bytes)</td>
                   <td className="py-2">Demonstrating real finite-field DH with 256-bit exponents</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-4 font-semibold text-white">ECDH (P-256)</td>
-                  <td className="py-2 pr-4 font-mono text-teal-300">Web Crypto SubtleCrypto</td>
+                  <td className="py-2 pr-4 font-semibold text-slate-900">ECDH (P-256)</td>
+                  <td className="py-2 pr-4 font-mono text-teal-700">Web Crypto SubtleCrypto</td>
                   <td className="py-2 pr-4">65 bytes (uncompressed point)</td>
                   <td className="py-2">Modern TLS 1.3 / production key agreement (~128-bit security)</td>
                 </tr>
